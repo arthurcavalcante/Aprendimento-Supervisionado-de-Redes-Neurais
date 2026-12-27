@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=69,<82", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aprendizado-supervisionado-redes-neurais"
+version = "0.1.0"
+description = "Aula prática com MLPs em PyTorch: MNIST e análise de sentimentos em português."
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+authors = [{name = "Arthur Cavalcante"}]
+keywords = ["pytorch", "mnist", "sentiment-analysis", "tf-idf", "neural-networks", "jupyter"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Education",
+    "Natural Language :: Portuguese (Brazilian)",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+# A especificação aceita também o build local 2.16.0+cpu.
+dependencies = [
+    "torch==2.16.0",
+    "numpy==2.3.5",
+    "scipy==1.17.0",
+    "pandas==2.2.3",
+    "scikit-learn==1.8.0",
+    "matplotlib==3.10.8",
+    "nltk==3.10.4",
+    "gdown==5.2.2",
+]
+
+[project.optional-dependencies]
+notebook = [
+    "jupyterlab>=4.3,<5",
+    "ipykernel>=6.29,<8",
+    "ipywidgets>=8.1,<9",
+    "nbformat>=5.10,<6",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["redes_neurais*"]
+exclude = ["tests*", "scripts*", "notebooks*"]
